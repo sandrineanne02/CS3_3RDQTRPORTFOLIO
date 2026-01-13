@@ -4,11 +4,13 @@
   <title>Sign-up Form</title>
 
   <style>
-    label { display: block; margin: 5px; }
-    input, select, textarea { width: 100%; }
-    input[type="radio"] { width: auto; }
-    input:focus, select:focus, textarea:focus { background: #e0f0ff; }
+    label { display: block; margin: 5px 0; }
+    input, select, textarea { width: 100%; padding: 5px; box-sizing: border-box; }
+    input[type="radio"] { width: auto; margin-right: 5px; }
+    input:focus, select:focus, textarea:focus { background: #e0f0ff; outline: none; }
     .err { border: 2px solid red; }
+    fieldset { margin-bottom: 15px; padding: 10px; }
+    legend { font-weight: bold; }
   </style>
 
   <script>
@@ -16,7 +18,7 @@
       return confirm("Do you want to proceed?");
     }
     function chk(x) {
-      if (x.value == "") x.className = "err";
+      if (x.value.trim() === "") x.className = "err";
       else x.className = "";
     }
   </script>
@@ -24,10 +26,9 @@
 
 <body>
 
-<form method="post" action="submit"
-      onsubmit="return ok()"
-      onreset="return ok()">
+<form method="post" action="submit" onsubmit="return ok()" onreset="return ok()">
 
+  <!-- Fieldset 1: Credentials (#1-4) -->
   <fieldset>
     <legend>Credentials</legend>
 
@@ -47,10 +48,11 @@
     </label>
 
     <label>
-      Email
+      Email Address
       <input type="email" required onblur="chk(this)">
     </label>
   </fieldset>
+
 
   <fieldset>
     <legend>Student Details</legend>
@@ -64,35 +66,35 @@
       Grade Level
       <select required>
         <option value="" disabled selected>Select Grade Level</option>
-        <option value="g7">Grade 7</option>
-        <option value="g8">Grade 8</option>
-        <option value="g9">Grade 9</option>
-        <option value="g10">Grade 10</option>
-        <option value="g11">Grade 11</option>
-        <option value="g12">Grade 12</option>
+        <option value="g_seven">Grade 7</option>
+        <option value="g_eight">Grade 8</option>
+        <option value="g_nine">Grade 9</option>
+        <option value="g_ten">Grade 10</option>
+        <option value="g_eleven">Grade 11</option>
+        <option value="g_twelve">Grade 12</option>
       </select>
     </label>
 
     <label>
       Status
-      <input type="radio" name="s" value="int"> Intern
-      <input type="radio" name="s" value="ext"> Extern
+      <input type="radio" name="status" value="intern"> Intern
+      <input type="radio" name="status" value="extern"> Extern
     </label>
 
     <label>
-      Preferred Club
+      Preferred Organization / Club
       <select required>
         <option value="" disabled selected>Select Club</option>
-        <option value="flux">Flux</option>
-        <option value="animo">Animo</option>
-        <option value="polvere">Polvere</option>
-        <option value="astro">Astrosoc</option>
-        <option value="bake">Bake Club</option>
+        <option value="club_flux">Flux</option>
+        <option value="club_animo">Animo</option>
+        <option value="club_polvere">Polvere</option>
+        <option value="club_astro">Astrosoc</option>
+        <option value="club_bake">Bake Club</option>
       </select>
     </label>
 
     <label>
-      Reason
+      Why do you want to join?
       <textarea required onblur="chk(this)"></textarea>
     </label>
   </fieldset>
