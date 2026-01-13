@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Club Form</title>
+
+  <style>
+    label { display: block; margin: 5px; }
+    input, select, textarea { width: 100%; }
+    input[type="radio"] { width: auto; }
+    input:focus, select:focus, textarea:focus { background: #e0f0ff; }
+    .err { border: 2px solid red; }
+  </style>
+
+  <script>
+    function ok() {
+      return confirm("Do you want to proceed?");
+    }
+    function chk(x) {
+      if (x.value == "") x.className = "err";
+      else x.className = "";
+    }
+  </script>
+</head>
+
+<body>
+
+<form method="post" action="submit"
+      onsubmit="return ok()"
+      onreset="return ok()">
+
+  <fieldset>
+    <legend>Credentials</legend>
+
+    <label>
+      Student ID
+      <input type="text" required pattern="\d+" onblur="chk(this)">
+    </label>
+
+    <label>
+      Full Name
+      <input type="text" required onblur="chk(this)">
+    </label>
+
+    <label>
+      Birthday
+      <input type="date" required>
+    </label>
+
+    <label>
+      Email
+      <input type="email" required onblur="chk(this)">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Student Details</legend>
+
+    <label>
+      Mobile Phone
+      <input type="text" required onblur="chk(this)">
+    </label>
+
+    <label>
+      Grade Level
+      <select required>
+        <option value="" disabled selected>Select Grade Level</option>
+        <option value="g7">Grade 7</option>
+        <option value="g8">Grade 8</option>
+        <option value="g9">Grade 9</option>
+        <option value="g10">Grade 10</option>
+        <option value="g11">Grade 11</option>
+        <option value="g12">Grade 12</option>
+      </select>
+    </label>
+
+    <label>
+      Status
+      <input type="radio" name="s" value="int"> Intern
+      <input type="radio" name="s" value="ext"> Extern
+    </label>
+
+    <label>
+      Preferred Club
+      <select required>
+        <option value="" disabled selected>Select Club</option>
+        <option value="flux">Flux</option>
+        <option value="animo">Animo</option>
+        <option value="polvere">Polvere</option>
+        <option value="astro">Astrosoc</option>
+        <option value="bake">Bake Club</option>
+      </select>
+    </label>
+
+    <label>
+      Reason
+      <textarea required onblur="chk(this)"></textarea>
+    </label>
+  </fieldset>
+
+  <input type="submit">
+  <input type="reset">
+
+</form>
+
+</body>
+</html>
