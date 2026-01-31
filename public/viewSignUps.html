@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Sign-Ups</title>
+
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #333; padding: 6px; }
+    th { background-color: navy; color: white; }
+  </style>
+</head>
+
+<body>
+
+<h2>Show List of Students Who Signed-Up</h2>
+<a href="signup.html">Back to Signup</a><br><br>
+
+<label>Select Your Club:
+  <select id="clubFilter">
+    <option value="ALL">ALL</option>
+  </select>
+</label>
+
+<p id="total"></p>
+<div id="tableArea"></div>
+
+<script>
+  let signups = JSON.parse(localStorage.getItem("signups")) || [];
+  let filter = document.getElementById("clubFilter");
+  let tableArea = document.getElementById("tableArea");
+  let total = document.getElementById("total");
+
+
+  if (signups.length === 0) {
+    tableArea.innerHTML = "<b>No sign-ups saved.</b>";
+    total.textContent = "";
+  }
+
+
+  let clubs = [...new Set(signups.map(s => s.club))];
+  clubs.forEach(club => {
+    let opt = document.createElement("option");
+    opt.value = club;
+    opt.textContent = club;
+    filter.appendChild(opt);
+  });
+
+  function displayTable(list) {
+    if (list.length === 0) {
+      tableArea.innerHTML = "No Sign Ups for the club";
+      total.textContent = "Total Signup: 0";
+      return;
+    }
+
+    let html = `
+      <table>
+        <tr>
+          <th>Club</th>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Grade</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Status</th>
+        </tr>`;
+
+    list.forEach(s => {
+      html += `
+        <tr>
+          <td>${s.club}</td>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.grade}</td>
+          <td>${s.email}</td>
+          <td>${s.mobile}</td>
+          <td>${s.status}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+    tableArea.innerHTML = html;
+    total.textContent = "Total Signup: " + list.length;
+  }
+
+ 
+  displayTable(signups);
+
+
+  filter.onchange = function() {
+    if (this.value === "ALL") {
+      displayTable(signups);
+    } else {
+      displayTable(signups.filter(s => s.club === this.value));
+    }
+  };
+</script>
+
+</body>
+</html>

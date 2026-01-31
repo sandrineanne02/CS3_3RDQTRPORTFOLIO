@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Club Sign-Up</title>
+
+  <style>
+    label { display: block; margin: 6px 0; }
+    input, select, textarea { width: 100%; padding: 6px; }
+    fieldset { margin-bottom: 15px; }
+    button { margin-right: 10px; }
+  </style>
+</head>
+
+<body>
+
+<h2>Club Sign-Up Form</h2>
+
+<form id="signupForm">
+  <fieldset>
+    <legend>Credentials</legend>
+
+    <label>Student ID
+      <input type="text" id="sid" required>
+    </label>
+
+    <label>Full Name
+      <input type="text" id="name" required>
+    </label>
+
+    <label>Email
+      <input type="email" id="email" required>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Student Details</legend>
+
+    <label>Mobile
+      <input type="text" id="mobile" required>
+    </label>
+
+    <label>Grade Level
+      <select id="grade" required>
+        <option value="">Select Grade</option>
+        <option>Grade 7</option>
+        <option>Grade 8</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>Grade 11</option>
+        <option>Grade 12</option>
+      </select>
+    </label>
+
+<label>Status</label>
+<label style="display:inline-block; margin-right:15px;">
+  <input type="radio" name="status" value="Intern" required> Intern
+</label>
+<label style="display:inline-block;">
+  <input type="radio" name="status" value="Extern"> Extern
+</label>
+
+    <label>Club
+      <select id="club" required>
+        <option value="">Select Club</option>
+        <option>Bake Club</option>
+        <option>Himig Agham</option>
+        <option>Computron</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+  <button type="button" onclick="location.href='viewSignUps.html'">
+    View Sign-Ups
+  </button>
+</form>
+
+<script>
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!confirm("Do you want to proceed?")) return;
+
+
+    let signups = JSON.parse(localStorage.getItem("signups")) || [];
+    let status = document.querySelector('input[name="status"]:checked').value;
+    let signupData = {
+      id: sid.value,
+      name: name.value,
+      email: email.value,
+      mobile: mobile.value,
+      grade: grade.value,
+      club: club.value,
+      status: status
+    };
+
+
+    signups.push(signupData);
+    localStorage.setItem("signups", JSON.stringify(signups));
+
+    alert("Sign-up saved");
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
